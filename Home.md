@@ -6,7 +6,7 @@
   <a href="https://github.com/stevenew95/ElsExt/releases/latest"><img src="https://img.shields.io/github/v/release/stevenew95/ElsExt?style=flat-square&color=1f6feb&label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/ELS-1.05-1f6feb?style=flat-square" alt="ELS 1.05">
   <img src="https://img.shields.io/badge/GTA%20V-Legacy-30363d?style=flat-square" alt="GTA V Legacy">
-  <a href="https://github.com/stevenew95/ElsExt/blob/main/LICENSE"><img src="https://img.shields.io/github/license/stevenew95/ElsExt?style=flat-square&color=30363d" alt="MIT License"></a>
+  <a href="https://github.com/stevenew95/ElsExt/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-30363d?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/stevenew95/ElsExt/releases"><img src="https://img.shields.io/github/downloads/stevenew95/ElsExt/total?style=flat-square&color=30363d" alt="Downloads"></a>
 </p>
 
