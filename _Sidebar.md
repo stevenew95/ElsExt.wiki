@@ -12,3 +12,8 @@
 **Developers**
 - [[API]]
 - [[Building]]
+
+**Links**
+- [Download](https://github.com/stevenew95/ElsExt/releases/latest)
+- [Source](https://github.com/stevenew95/ElsExt)
+- [Issues](https://github.com/stevenew95/ElsExt/issues)

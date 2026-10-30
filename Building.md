@@ -3,7 +3,8 @@
 - Visual Studio 2022 with the Desktop development with C++ workload
 - Python 3, only if you need to regenerate `src/ElsLayout.h`
 
-The ScriptHookV SDK isn't needed. ElsExt only uses six ScriptHookV exports, listed in `src/ScriptHookV.def`, and the build turns that file into an import library before linking.
+> [!NOTE]
+> The ScriptHookV SDK isn't needed. ElsExt only uses six ScriptHookV exports, listed in `src/ScriptHookV.def`, and the build turns that file into an import library before linking.
 
 ## Build
 
@@ -45,7 +46,10 @@ obj\tools\vcftest.exe "C:\...\Grand Theft Auto V"
 python tools\gen_layout.py "C:\...\Grand Theft Auto V\ELS.asi"
 ```
 
-The function list and RVAs are at the top of the script. The script fails if any signature overlaps a relocation entry, because those bytes would differ at runtime.
+The function list and RVAs are at the top of the script.
+
+> [!WARNING]
+> The script fails if any signature overlaps a relocation entry, because those bytes would differ at runtime.
 
 ## Source layout
 

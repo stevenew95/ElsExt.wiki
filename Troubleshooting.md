@@ -1,4 +1,13 @@
-Start with `ElsExt.log` in the GTA V folder. It's rewritten every time the game starts and records everything ElsExt decided and why.
+> [!TIP]
+> Start with `ElsExt.log` in the GTA V folder. It's rewritten every time the game starts and records everything ElsExt decided and why.
+
+| Symptom | Section |
+|---|---|
+| Nothing ElsExt does is happening | [ElsExt isn't running](#elsext-isnt-running) |
+| A vehicle has no lights, or ELS crashes on load | [ELS won't load a vehicle](#els-wont-load-a-vehicle) |
+| A parked car keeps its normal pattern | [Park pattern doesn't show](#park-pattern-doesnt-show) |
+| Parked cars flash out of step | [Cars don't sync](#cars-dont-sync) |
+| Lights freeze or ELS stops working mid-game | [ELS stops responding](#els-stops-responding) |
 
 ## ElsExt isn't running
 
@@ -43,7 +52,10 @@ Vehicle 125442 (lschgr) parked with vehicle 98306 (ls21tah), sync group 'lspd': 
 
 ## ELS stops responding
 
-If ELS faults inside one of its per-frame routines, the log gets a block like:
+If ELS faults inside one of its per-frame routines, the log gets a fault block, and the watchdog notes when ELS stops completing lighting passes.
+
+<details>
+<summary>Example log lines</summary>
 
 ```
 Fault in Lights_UpdateActiveVehicles: access violation at ELS.asi+0x2F1A3 reading 0000000000000010 (last AI vehicle 98306).
@@ -54,8 +66,11 @@ Fault in Lights_UpdateActiveVehicles: access violation at ELS.asi+0x2F1A3 readin
 ELS has not completed a lighting pass for 15 s. ...
 ```
 
-The second one is normal during loading screens. Outside a loading screen it means ELS's script has stopped, and the line above it (if there's a fault) usually says where.
+</details>
+
+> [!NOTE]
+> The watchdog line is normal during loading screens. Outside a loading screen it means ELS's script has stopped, and the fault line above it, if there is one, usually says where.
 
 ## Reporting a problem
 
-Post `ElsExt.log` and `ELS.log`, which ELS version and pack you're running, and what you were doing. If it's a fault, the address lines are the useful part.
+Open an [issue](https://github.com/stevenew95/ElsExt/issues) with `ElsExt.log` and `ELS.log` attached, which ELS version and pack you're running, and what you were doing. If it's a fault, the address lines are the useful part.

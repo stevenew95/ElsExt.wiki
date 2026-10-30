@@ -30,7 +30,8 @@ Pattern priority for a light group, highest first: ELS's horn and siren-tone pat
 
 ## Binding
 
-ScriptHookV loads `ElsExt.asi` itself, so don't link against it. Look it up at runtime and treat "not there" as "not installed".
+> [!IMPORTANT]
+> ScriptHookV loads `ElsExt.asi` itself, so don't link against it. Look it up at runtime and treat "not there" as "not installed".
 
 ### C++ (ScriptHookV)
 
@@ -100,7 +101,8 @@ internal static class ElsExt
 }
 ```
 
-Don't cache a `false` from `ElsExt_IsActive()`. ElsExt verifies ELS on its first script tick, so a plugin that starts early can see 0 before it flips to 1. Only "the module isn't there" is worth remembering.
+> [!WARNING]
+> Don't cache a `false` from `ElsExt_IsActive()`. ElsExt verifies ELS on its first script tick, so a plugin that starts early can see 0 before it flips to 1. Only "the module isn't there" is worth remembering.
 
 ## Versioning
 

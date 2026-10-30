@@ -1,5 +1,11 @@
 Three bugs in ELS 1.05 that ElsExt patches. All of them are on by default and can't be turned off. Each fix only runs on the exact ELS build ElsExt has verified.
 
+| Bug | Fixed in | How |
+|---|---|---|
+| [Sirens that never stop](#sirens-that-never-stop) | `Veh_ResetStateAndRemove` | Hook stops the sounds first |
+| [One deleted car costing everyone a frame](#one-deleted-car-costing-everyone-a-frame) | `Lights_UpdateActiveVehicles` | One-byte jump patch |
+| [Pattern keys corrupting the vehicle table](#pattern-keys-corrupting-the-vehicle-table) | `Lights_StepPatternNumber` | Hook redirects the write |
+
 ## Sirens that never stop
 
 **Effect:** a siren that carries on after ELS has let go of the car, or two sirens on one car.
@@ -16,7 +22,8 @@ Three bugs in ELS 1.05 that ElsExt patches. All of them are on by default and ca
 
 **Fix:** a one-byte change to that jump's displacement so it continues the loop instead. It doesn't jump straight to the next iteration, though. The loop keeps the `DOES_ENTITY_EXIST` native hash in `RAX` across iterations, and every other branch reloads it before looping. The patched jump lands on that reload block. Jumping straight to the loop head would leave whatever was in `RAX` to be called as a native, and ScriptHookV would kill the game.
 
-The original byte is restored when ElsExt unloads.
+> [!NOTE]
+> The original byte is restored when ElsExt unloads. The patch is only applied after the bytes around it have been verified, since jumping into the wrong place inside ELS's loop would crash the game.
 
 ## Pattern keys corrupting the vehicle table
 
