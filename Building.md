@@ -20,7 +20,7 @@ The output is `bin\ElsExt.asi`. It links the C runtime statically, so players do
 powershell -File tools\package.ps1 -Version 1.0.0
 ```
 
-Builds `release\ElsExt-1.0.0.zip` from the current `bin\ElsExt.asi`, with `ElsExt.ini`, `Installation and Setup.txt`, `examples\example.xml` and `LICENSE.txt`.
+Builds `release\ElsExt-1.0.0.zip` from the current `bin\ElsExt.asi`, with `ElsExt.ini`, `Installation and Setup.txt`, `examples\example.xml`, `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt`.
 
 ## Test tools
 
